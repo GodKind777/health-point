@@ -1,0 +1,75 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Departments & Services – HealthPoint Clinic{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page-hero {
+    background: linear-gradient(135deg, #0F2C52, #1B4F8A);
+    padding: 8rem 5% 4rem; text-align: center;
+  }
+  .page-hero .section-label { color: #5EEAD4; }
+  .page-hero .section-title { color: var(--white); }
+  .page-hero p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 500px; margin: 0 auto; }
+
+  .depts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; padding: 5rem 5%; }
+
+  .dept-card {
+    background: var(--white); border-radius: 18px; padding: 2rem;
+    box-shadow: var(--shadow); display: flex; gap: 1.5rem;
+    transition: all 0.22s; border-left: 4px solid transparent;
+  }
+  .dept-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-left-color: var(--blue); }
+
+  .dept-icon-wrap {
+    width: 60px; height: 60px; border-radius: 14px;
+    background: var(--blue-light); display: flex; align-items: center;
+    justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+  }
+  .dept-name { font-weight: 700; font-size: 1.1rem; color: var(--slate); margin-bottom: 0.4rem; }
+  .dept-desc { font-size: 0.87rem; color: var(--gray); line-height: 1.65; margin-bottom: 1rem; }
+  .dept-services { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .dept-services li {
+    background: var(--off-white); color: var(--gray);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.25rem 0.65rem; border-radius: 50px;
+    border: 1px solid var(--gray-light);
+  }
+  .book-strip {
+    background: var(--blue); text-align: center; padding: 4rem 5%;
+  }
+  .book-strip h2 { font-family: 'Lora', serif; color: var(--white); font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .book-strip p { color: rgba(255,255,255,0.75); margin-bottom: 1.5rem; }
+
+  @media (max-width: 768px) { .depts-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .dept-card { flex-direction: column; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="section-label">Expert Care Areas</span>
+  <h1 class="section-title" style="margin-bottom:1rem;">Our Departments</h1>
+  <p>World-class specialists across 12 medical departments, all under one roof in Chicago.</p>
+</div>
+
+<div class="depts-grid">
+  {% for dept in departments %}
+  <div class="dept-card">
+    <div class="dept-icon-wrap">{{ dept.icon }}</div>
+    <div>
+      <div class="dept-name">{{ dept.name }}</div>
+      <p class="dept-desc">{{ dept.desc }}</p>
+      <ul class="dept-services">
+        {% for svc in dept.services %}<li>{{ svc }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="book-strip">
+  <h2>Ready to see a specialist?</h2>
+  <p>Book your appointment online in under 2 minutes. Same-week slots available.</p>
+  <a href="/booking/" class="btn btn-teal">Book an Appointment →</a>
+</div>
+{% endblock %}

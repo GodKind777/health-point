@@ -1,0 +1,20 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Appointment Requested – HealthPoint Clinic{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:8rem 5% 5rem;text-align:center;">
+  <div style="max-width:560px;">
+    <div style="width:80px;height:80px;background:var(--blue-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 2rem;">✅</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:600;color:var(--slate);margin-bottom:1rem;">Appointment Requested!</h1>
+    <p style="color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:2rem;">Thank you for booking with HealthPoint Clinic. Our team will review your request and send a confirmation to your email within <strong>2 hours</strong> during business hours.</p>
+    <div style="background:var(--white);border-radius:16px;padding:1.5rem 2rem;box-shadow:var(--shadow);margin-bottom:2rem;text-align:left;border:1px solid var(--border);">
+      <div style="display:flex;gap:0.8rem;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;"><span>📍</span> 820 N. Michigan Ave, Chicago, IL 60611</div>
+      <div style="display:flex;gap:0.8rem;align-items:center;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.9rem;"><span>📞</span> (312) 555-0188</div>
+      <div style="display:flex;gap:0.8rem;align-items:center;padding:0.6rem 0;font-size:0.9rem;"><span>🕐</span> Mon–Fri: 8 AM – 6 PM &nbsp;|&nbsp; Sat: 9 AM – 2 PM</div>
+    </div>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn-outline">← Back to Home</a>
+      <a href="/booking/" class="btn btn-primary">Book Another</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

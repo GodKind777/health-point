@@ -1,0 +1,249 @@
+{% extends 'clinic/base.html' %}
+{% block title %}HealthPoint Clinic – Compassionate Healthcare{% endblock %}
+
+{% block extra_head %}
+<style>
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0F4E85 0%, #1A6EB5 50%, #1E8CB5 100%);
+    display: flex; align-items: center;
+    padding-top: 70px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; top:-200px; right:-200px;
+    width:700px; height:700px;
+    background: radial-gradient(circle, rgba(255,255,255,0.07) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero::after {
+    content:'';
+    position:absolute; bottom:-150px; left:-150px;
+    width:500px; height:500px;
+    background: radial-gradient(circle, rgba(14,165,160,0.2) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; max-width: 1180px; margin: 0 auto;
+    padding: 4rem 5%; position: relative; z-index: 1;
+  }
+  .hero-tag { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25); color:rgba(255,255,255,0.9); padding:0.4rem 1rem; border-radius:50px; font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,3.8rem); font-weight:600; color:var(--white); line-height:1.15; margin-bottom:1.5rem; }
+  .hero h1 span { color: #7DD3FC; }
+  .hero p { color:rgba(255,255,255,0.8); font-size:1.05rem; line-height:1.75; margin-bottom:2.5rem; max-width:480px; }
+  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+  .hero-trust { display:flex; gap:2rem; margin-top:3rem; padding-top:2.5rem; border-top:1px solid rgba(255,255,255,0.2); flex-wrap:wrap; }
+  .trust-item { display:flex; align-items:center; gap:0.6rem; color:rgba(255,255,255,0.8); font-size:0.85rem; font-weight:500; }
+  .trust-check { width:22px; height:22px; background:rgba(255,255,255,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; flex-shrink:0; }
+
+  /* Hero right — info cards */
+  .hero-cards { display:flex; flex-direction:column; gap:1rem; }
+  .hcard {
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:16px; padding:1.4rem 1.6rem;
+    backdrop-filter:blur(8px);
+    transition: all 0.25s;
+  }
+  .hcard:hover { background:rgba(255,255,255,0.18); transform:translateX(6px); }
+  .hcard-icon { font-size:1.6rem; margin-bottom:0.6rem; display:block; }
+  .hcard-title { color:var(--white); font-weight:700; font-size:0.95rem; margin-bottom:0.25rem; }
+  .hcard-desc { color:rgba(255,255,255,0.7); font-size:0.82rem; line-height:1.5; }
+  .hcard-cta { color:#7DD3FC; font-size:0.8rem; font-weight:600; margin-top:0.6rem; display:inline-block; }
+
+  /* STATS BAR */
+  .stats-bar { background:var(--white); border-bottom:1px solid var(--border); }
+  .stats-inner { display:flex; justify-content:space-around; flex-wrap:wrap; gap:0; }
+  .stat-item { text-align:center; padding:2rem 1.5rem; border-right:1px solid var(--border); flex:1; }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:600; color:var(--blue); display:block; }
+  .stat-label { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; margin-top:0.2rem; }
+
+  /* DEPARTMENTS */
+  .dept-card {
+    background:var(--white); border-radius:16px; padding:1.8rem;
+    border:1px solid var(--border);
+    transition: all 0.25s; cursor:default;
+  }
+  .dept-card:hover { border-color:var(--blue); box-shadow:var(--shadow-lg); transform:translateY(-4px); }
+  .dept-icon { font-size:2.2rem; margin-bottom:1rem; display:block; }
+  .dept-name { font-weight:700; font-size:1rem; color:var(--slate); margin-bottom:0.5rem; }
+  .dept-desc { font-size:0.85rem; color:var(--muted); line-height:1.6; margin-bottom:1rem; }
+  .dept-link { color:var(--blue); font-size:0.82rem; font-weight:600; text-decoration:none; }
+  .dept-link:hover { text-decoration:underline; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background:var(--off-white); }
+  .tcard { background:var(--white); border-radius:16px; padding:2rem; border:1px solid var(--border); box-shadow:var(--shadow); }
+  .tcard-stars { color:#F59E0B; font-size:0.9rem; letter-spacing:2px; margin-bottom:1rem; }
+  .tcard-text { color:var(--slate); font-size:0.92rem; line-height:1.75; margin-bottom:1.5rem; font-style:italic; }
+  .tcard-author { display:flex; align-items:center; gap:0.8rem; }
+  .tcard-avatar { width:40px; height:40px; border-radius:50%; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.9rem; color:var(--blue); flex-shrink:0; }
+  .tcard-name { font-weight:700; font-size:0.88rem; color:var(--slate); }
+  .tcard-dept { font-size:0.78rem; color:var(--teal); }
+
+  /* CTA */
+  .cta-section { background:linear-gradient(135deg,#0F4E85,#1A6EB5); text-align:center; }
+  .cta-section .section-title { color:var(--white); margin-bottom:1rem; }
+  .cta-section p { color:rgba(255,255,255,0.8); font-size:1.05rem; margin-bottom:2.5rem; max-width:540px; margin-left:auto; margin-right:auto; }
+
+  @media(max-width:900px){ .hero-inner{ grid-template-columns:1fr; } .hero-cards{ display:none; } .stats-inner{ flex-direction:column; } .stat-item{ border-right:none; border-bottom:1px solid var(--border); } }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">✅ Chicago's Trusted Healthcare</div>
+      <h1>Your Health,<br>Our <span>Priority</span></h1>
+      <p>Expert medical care delivered with compassion. From routine check-ups to specialized treatments — all under one roof.</p>
+      <div class="hero-actions">
+        <a href="/booking/" class="btn btn-white">Book an Appointment</a>
+        <a href="/services/" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);">Our Departments →</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-check">✓</span> Board-certified doctors</div>
+        <div class="trust-item"><span class="trust-check">✓</span> Same-week appointments</div>
+        <div class="trust-item"><span class="trust-check">✓</span> Insurance accepted</div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard">
+        <span class="hcard-icon">📅</span>
+        <div class="hcard-title">Easy Online Booking</div>
+        <div class="hcard-desc">Select your doctor, date, and time in under 2 minutes.</div>
+        <a href="/booking/" class="hcard-cta">Book now →</a>
+      </div>
+      <div class="hcard">
+        <span class="hcard-icon">👨‍⚕️</span>
+        <div class="hcard-title">25+ Specialist Doctors</div>
+        <div class="hcard-desc">Board-certified across 12 departments. Always accepting new patients.</div>
+      </div>
+      <div class="hcard">
+        <span class="hcard-icon">🏥</span>
+        <div class="hcard-title">Modern Facility</div>
+        <div class="hcard-desc">State-of-the-art diagnostic labs, imaging, and treatment rooms.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    {% for s in stats %}
+    <div class="stat-item">
+      <span class="stat-num">{{ s.num }}</span>
+      <div class="stat-label">{{ s.label }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- DEPARTMENTS -->
+<section style="background:var(--white);">
+  <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <span class="badge">🏥 Specialties</span>
+      <h2 class="section-title">Our Departments</h2>
+      <p class="section-sub">World-class specialists across 12 medical departments, all in one convenient location.</p>
+    </div>
+    <a href="/services/" class="btn btn-outline">All Departments →</a>
+  </div>
+  <div class="grid-3">
+    {% for dept in departments %}
+    <div class="dept-card">
+      <span class="dept-icon">{{ dept.icon }}</span>
+      <div class="dept-name">{{ dept.name }}</div>
+      <p class="dept-desc">{{ dept.desc }}</p>
+      <a href="/services/" class="dept-link">Learn more →</a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background:var(--off-white);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1180px;margin:0 auto;">
+    <div style="background:linear-gradient(135deg,#1A6EB5,#0EA5A0);border-radius:24px;padding:3rem;color:white;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:rgba(255,255,255,0.08);border-radius:50%;"></div>
+      <div style="font-size:3rem;margin-bottom:1rem;">🏥</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;margin-bottom:1rem;">15+ Years of<br>Trusted Care</h3>
+      <p style="opacity:0.85;font-size:0.92rem;line-height:1.7;margin-bottom:1.5rem;">Since 2008, HealthPoint has served over 15,000 patients with evidence-based medicine and genuine compassion.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;">
+        <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:1rem;text-align:center;">
+          <div style="font-size:1.6rem;font-weight:700;">98%</div>
+          <div style="font-size:0.75rem;opacity:0.8;">Patient Satisfaction</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.12);border-radius:12px;padding:1rem;text-align:center;">
+          <div style="font-size:1.6rem;font-weight:700;">4.9★</div>
+          <div style="font-size:0.75rem;opacity:0.8;">Google Rating</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="badge">Why Choose Us</span>
+      <h2 class="section-title">Healthcare You Can<br>Count On</h2>
+      <p class="section-sub" style="margin-bottom:2rem;">We combine cutting-edge technology with genuine compassion to deliver outstanding outcomes.</p>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        {% for item in reasons %}{% endfor %}
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--white);border-radius:12px;border:1px solid var(--border);">
+          <span style="font-size:1.5rem;flex-shrink:0;">🎓</span>
+          <div><div style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">Board-Certified Specialists</div><div style="font-size:0.83rem;color:var(--muted);">Every doctor is fellowship-trained and board-certified in their specialty.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--white);border-radius:12px;border:1px solid var(--border);">
+          <span style="font-size:1.5rem;flex-shrink:0;">🔬</span>
+          <div><div style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">On-Site Lab & Imaging</div><div style="font-size:0.83rem;color:var(--muted);">Get bloodwork, X-rays, and ultrasounds done the same day as your visit.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--white);border-radius:12px;border:1px solid var(--border);">
+          <span style="font-size:1.5rem;flex-shrink:0;">🛡️</span>
+          <div><div style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">Most Insurances Accepted</div><div style="font-size:0.83rem;color:var(--muted);">We work with 40+ insurance providers. Payment plans available.</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--white);border-radius:12px;border:1px solid var(--border);">
+          <span style="font-size:1.5rem;flex-shrink:0;">⚡</span>
+          <div><div style="font-weight:700;font-size:0.92rem;margin-bottom:0.25rem;">Fast Appointments</div><div style="font-size:0.83rem;color:var(--muted);">Most patients seen within 48 hours. Same-day slots for urgent cases.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header center">
+    <span class="badge">Patient Stories</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <p class="section-sub">Real stories from people whose lives we've had the privilege of improving.</p>
+  </div>
+  <div class="grid-3">
+    {% for t in testimonials %}
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"{{ t.text }}"</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar">{{ t.name.0 }}</div>
+        <div>
+          <div class="tcard-name">{{ t.name }}</div>
+          <div class="tcard-dept">{{ t.dept }} Patient</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="badge" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);">Get Started</span>
+  <h2 class="section-title">Ready to See a Doctor?</h2>
+  <p>Book your appointment online in minutes. Same-week availability. Most insurances accepted.</p>
+  <a href="/booking/" class="btn btn-white">Book an Appointment →</a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Appointment Requested – HealthPoint Clinic{% endblock %}
+
+{% block content %}
+<div style="min-height:80vh; display:flex; align-items:center; justify-content:center; padding:8rem 5% 5rem; text-align:center;">
+  <div style="max-width:580px;">
+    <div style="width:80px; height:80px; background:var(--teal-light); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; margin:0 auto 2rem;">✅</div>
+    <h1 style="font-family:'Lora',serif; font-size:2.5rem; font-weight:600; color:var(--slate); margin-bottom:1rem;">Appointment Requested!</h1>
+    <p style="color:var(--gray); font-size:1.02rem; line-height:1.8; margin-bottom:2rem;">Thank you for choosing HealthPoint Clinic. Our patient services team will review your request and send a <strong>confirmation to your email</strong> within 24 business hours.</p>
+    <div style="background:var(--white); border-radius:16px; padding:1.5rem 2rem; box-shadow:var(--shadow); margin-bottom:2rem; text-align:left;">
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--gray-light);">
+        <span>📞</span><span style="font-size:0.9rem;">(312) 555-0180 — Patient Services</span>
+      </div>
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--gray-light);">
+        <span>📍</span><span style="font-size:0.9rem;">88 Medical Drive, Suite 200, Chicago, IL 60601</span>
+      </div>
+      <div style="display:flex; gap:0.8rem; align-items:center; padding:0.6rem 0;">
+        <span>🚨</span><span style="font-size:0.9rem; color:#DC2626; font-weight:600;">Emergency: (312) 555-9911 — Available 24/7</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="/" class="btn btn-outline">← Back to Home</a>
+      <a href="/booking/" class="btn btn-primary">Book Another</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Book an Appointment – HealthPoint Clinic{% endblock %}
+
+{% block extra_head %}
+<style>
+  .booking-wrap { padding: 8rem 5% 5rem; display:grid; grid-template-columns:1fr 360px; gap:3rem; max-width:1100px; margin:0 auto; align-items:start; }
+
+  .booking-card { background:var(--white); border-radius:20px; padding:2.5rem; box-shadow:var(--shadow-lg); border:1px solid var(--border); }
+  .booking-card h1 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:600; color:var(--slate); margin-bottom:0.5rem; }
+  .booking-card > p { color:var(--muted); font-size:0.92rem; margin-bottom:2rem; }
+
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+
+  .steps { display:flex; margin-bottom:2rem; border-bottom:2px solid var(--border); }
+  .step-tab { flex:1; padding:0.8rem; text-align:center; font-size:0.78rem; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-2px; text-transform:uppercase; letter-spacing:0.05em; }
+  .step-tab.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+  .submit-btn { width:100%; padding:1rem; background:var(--blue); color:var(--white); border:none; border-radius:10px; font-family:'Plus Jakarta Sans',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all 0.22s; margin-top:0.5rem; letter-spacing:0.02em; }
+  .submit-btn:hover { background:var(--blue-dark); transform:translateY(-2px); box-shadow:0 6px 20px rgba(26,110,181,0.35); }
+
+  /* sidebar */
+  .sidebar { display:flex; flex-direction:column; gap:1.5rem; position:sticky; top:90px; }
+  .scard { background:var(--white); border-radius:16px; padding:1.6rem; border:1px solid var(--border); box-shadow:var(--shadow); }
+  .scard h3 { font-weight:700; font-size:0.95rem; color:var(--slate); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.5rem; }
+  .sinfo { display:flex; gap:0.8rem; align-items:flex-start; margin-bottom:0.9rem; }
+  .sinfo-icon { font-size:1rem; flex-shrink:0; margin-top:2px; }
+  .sinfo-label { font-size:0.72rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.15rem; }
+  .sinfo-val { font-size:0.88rem; color:var(--slate); font-weight:500; }
+
+  .doctor-list { display:flex; flex-direction:column; gap:0.7rem; }
+  .doc-item { display:flex; gap:0.8rem; align-items:center; padding:0.6rem; border-radius:8px; background:var(--off-white); }
+  .doc-avatar { width:34px; height:34px; border-radius:50%; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:700; color:var(--blue); flex-shrink:0; }
+  .doc-name { font-size:0.8rem; font-weight:600; color:var(--slate); }
+  .doc-spec { font-size:0.72rem; color:var(--teal); }
+
+  .insurance-note { background:var(--blue-light); border-radius:12px; padding:1.2rem; font-size:0.83rem; color:var(--blue-dark); line-height:1.6; }
+  .insurance-note strong { color:var(--blue); }
+
+  @media(max-width:900px){ .booking-wrap{ grid-template-columns:1fr; } .sidebar{ position:static; } .form-row{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="booking-wrap">
+  <div class="booking-card">
+    <h1>Book an Appointment</h1>
+    <p>Fill in the form below and our team will confirm your appointment within 2 hours during business hours.</p>
+
+    <div class="steps">
+      <div class="step-tab active">1. Patient Info</div>
+      <div class="step-tab active">2. Doctor & Date</div>
+      <div class="step-tab active">3. Reason</div>
+      <div class="step-tab">4. Confirm</div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          {{ form.patient_name }}
+          {% if form.patient_name.errors %}<ul class="errorlist">{% for e in form.patient_name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          {{ form.patient_phone }}
+          {% if form.patient_phone.errors %}<ul class="errorlist">{% for e in form.patient_phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        {{ form.patient_email }}
+        {% if form.patient_email.errors %}<ul class="errorlist">{% for e in form.patient_email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="form-group">
+        <label>Select Doctor / Department</label>
+        {{ form.doctor }}
+        {% if form.doctor.errors %}<ul class="errorlist">{% for e in form.doctor.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          {{ form.date }}
+          {% if form.date.errors %}<ul class="errorlist">{% for e in form.date.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          {{ form.time }}
+          {% if form.time.errors %}<ul class="errorlist">{% for e in form.time.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Reason for Visit / Symptoms</label>
+        {{ form.reason }}
+        {% if form.reason.errors %}<ul class="errorlist">{% for e in form.reason.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <button type="submit" class="submit-btn">✅ Request Appointment</button>
+    </form>
+  </div>
+
+  <div class="sidebar">
+    <div class="scard">
+      <h3>🏥 Clinic Info</h3>
+      <div class="sinfo"><span class="sinfo-icon">📍</span><div><div class="sinfo-label">Address</div><div class="sinfo-val">820 N. Michigan Ave<br>Chicago, IL 60611</div></div></div>
+      <div class="sinfo"><span class="sinfo-icon">🕐</span><div><div class="sinfo-label">Hours</div><div class="sinfo-val">Mon–Fri: 8 AM – 6 PM<br>Sat: 9 AM – 2 PM</div></div></div>
+      <div class="sinfo"><span class="sinfo-icon">📞</span><div><div class="sinfo-label">Phone</div><div class="sinfo-val">(312) 555-0188</div></div></div>
+      <div class="sinfo"><span class="sinfo-icon">🚨</span><div><div class="sinfo-label">Urgent After-Hours</div><div class="sinfo-val">(312) 555-0199</div></div></div>
+    </div>
+    <div class="scard">
+      <h3>👨‍⚕️ Available Doctors</h3>
+      <div class="doctor-list">
+        <div class="doc-item"><div class="doc-avatar">SA</div><div><div class="doc-name">Dr. Sarah Ahmed</div><div class="doc-spec">General Practice</div></div></div>
+        <div class="doc-item"><div class="doc-avatar">RP</div><div><div class="doc-name">Dr. Raj Patel</div><div class="doc-spec">Cardiology</div></div></div>
+        <div class="doc-item"><div class="doc-avatar">LM</div><div><div class="doc-name">Dr. Lisa Moore</div><div class="doc-spec">Pediatrics</div></div></div>
+        <div class="doc-item"><div class="doc-avatar">CG</div><div><div class="doc-name">Dr. Carlos Garcia</div><div class="doc-spec">Orthopedics</div></div></div>
+        <div class="doc-item"><div class="doc-avatar">JK</div><div><div class="doc-name">Dr. Jennifer Kim</div><div class="doc-spec">Dermatology</div></div></div>
+      </div>
+    </div>
+    <div class="insurance-note">
+      <strong>🛡️ Insurance Accepted</strong><br>
+      We accept most major insurance plans including Blue Cross, Aetna, Cigna, UnitedHealth, and Medicare. Self-pay and payment plans available.
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Departments & Services – HealthPoint Clinic{% endblock %}
+
+{% block extra_head %}
+<style>
+  .page-hero { background:linear-gradient(135deg,#0F4E85,#1A6EB5); padding:9rem 5% 5rem; text-align:center; }
+  .page-hero .section-title { color:var(--white); }
+  .page-hero p { color:rgba(255,255,255,0.8); font-size:1rem; max-width:520px; margin:0 auto; }
+  .page-hero .badge { background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3); }
+
+  .services-main { padding:5rem 5%; }
+  .dept-block {
+    background:var(--white); border-radius:20px; padding:2.5rem;
+    border:1px solid var(--border); margin-bottom:2rem;
+    display:grid; grid-template-columns:260px 1fr; gap:2.5rem; align-items:start;
+    transition:box-shadow 0.2s;
+  }
+  .dept-block:hover { box-shadow:var(--shadow-lg); }
+  .dept-left { border-right:1px solid var(--border); padding-right:2.5rem; }
+  .dept-big-icon { font-size:3rem; margin-bottom:1rem; display:block; }
+  .dept-name { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:600; color:var(--slate); margin-bottom:0.5rem; }
+  .dept-desc-left { font-size:0.88rem; color:var(--muted); line-height:1.7; margin-bottom:1.2rem; }
+  .dept-doctor { background:var(--blue-light); border-radius:10px; padding:0.7rem 1rem; }
+  .dept-doctor-label { font-size:0.7rem; color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.2rem; }
+  .dept-doctor-name { font-size:0.85rem; font-weight:600; color:var(--slate); }
+  .services-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.6rem; }
+  .service-chip { display:flex; align-items:center; gap:0.6rem; padding:0.7rem 0.9rem; background:var(--off-white); border-radius:8px; font-size:0.85rem; font-weight:500; color:var(--slate); }
+  .service-chip::before { content:'✓'; color:var(--teal); font-weight:700; font-size:0.8rem; flex-shrink:0; }
+
+  .booking-prompt { background:linear-gradient(135deg,#1A6EB5,#0EA5A0); border-radius:20px; padding:3rem; text-align:center; color:white; margin-top:2rem; }
+  .booking-prompt h3 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:600; margin-bottom:0.8rem; }
+  .booking-prompt p { opacity:0.85; margin-bottom:1.8rem; }
+
+  @media(max-width:900px){ .dept-block{ grid-template-columns:1fr; } .dept-left{ border-right:none; border-bottom:1px solid var(--border); padding-right:0; padding-bottom:1.5rem; } }
+  @media(max-width:640px){ .services-grid{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="badge">🏥 Medical Specialties</span>
+  <h1 class="section-title" style="margin-bottom:1rem;">Our Departments</h1>
+  <p>Expert care across 12 medical specialties. Every department led by board-certified physicians with decades of experience.</p>
+</div>
+
+<div class="services-main">
+  {% for dept in departments %}
+  <div class="dept-block">
+    <div class="dept-left">
+      <span class="dept-big-icon">{{ dept.icon }}</span>
+      <div class="dept-name">{{ dept.name }}</div>
+      <p class="dept-desc-left">{{ dept.desc }}</p>
+      <div class="dept-doctor">
+        <div class="dept-doctor-label">Department Head</div>
+        <div class="dept-doctor-name">{{ dept.doctor }}</div>
+      </div>
+      <a href="/booking/" class="btn btn-primary" style="display:block;text-align:center;margin-top:1.2rem;font-size:0.85rem;padding:0.7rem;">Book with {{ dept.name }}</a>
+    </div>
+    <div>
+      <p style="font-size:0.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;">Services Include</p>
+      <div class="services-grid">
+        {% for svc in dept.services %}
+        <div class="service-chip">{{ svc }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="booking-prompt">
+    <h3>Not sure which department?</h3>
+    <p>Book with our General Practice team — they'll assess your needs and refer you to the right specialist.</p>
+    <a href="/booking/" class="btn btn-white">Book a General Consultation</a>
+  </div>
+</div>
+{% endblock %}

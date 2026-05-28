@@ -1,0 +1,101 @@
+{% extends 'clinic/base.html' %}
+{% block title %}Contact Us – HealthPoint Clinic{% endblock %}
+
+{% block extra_head %}
+<style>
+  .contact-wrap { padding:8rem 5% 5rem; max-width:1100px; margin:0 auto; }
+  .contact-header { margin-bottom:3rem; }
+  .contact-grid { display:grid; grid-template-columns:1fr 380px; gap:3rem; align-items:start; }
+  .contact-form-card { background:var(--white); border-radius:20px; padding:2.5rem; box-shadow:var(--shadow-lg); border:1px solid var(--border); }
+  .contact-form-card h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:600; color:var(--slate); margin-bottom:0.5rem; }
+  .contact-form-card > p { color:var(--muted); font-size:0.9rem; margin-bottom:2rem; }
+  .contact-submit { width:100%; padding:1rem; background:var(--blue); color:var(--white); border:none; border-radius:10px; font-family:'Plus Jakarta Sans',sans-serif; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all 0.22s; }
+  .contact-submit:hover { background:var(--blue-dark); transform:translateY(-2px); box-shadow:0 6px 20px rgba(26,110,181,0.35); }
+  .info-sidebar { display:flex; flex-direction:column; gap:1.5rem; }
+  .icard { background:var(--white); border-radius:16px; padding:1.6rem; border:1px solid var(--border); box-shadow:var(--shadow); }
+  .icard h3 { font-weight:700; font-size:0.95rem; margin-bottom:1.2rem; color:var(--slate); }
+  .irow { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1rem; }
+  .irow:last-child { margin-bottom:0; }
+  .irow-icon { width:38px; height:38px; background:var(--blue-light); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+  .irow-label { font-size:0.75rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.2rem; }
+  .irow-val { font-size:0.88rem; font-weight:500; color:var(--slate); }
+  .map-placeholder { background:linear-gradient(135deg,var(--blue-light),#D1E8FF); border-radius:14px; height:180px; display:flex; align-items:center; justify-content:center; font-size:2.5rem; border:1px solid var(--border); }
+  @media(max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-wrap">
+  <div class="contact-header">
+    <span class="badge">📬 Get in Touch</span>
+    <h1 class="section-title">Contact Us</h1>
+    <p class="section-sub">Have a question? We're here to help. Send us a message and we'll respond within 24 hours.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-form-card">
+      <h2>Send a Message</h2>
+      <p>For appointment bookings, please use our <a href="/booking/" style="color:var(--blue);font-weight:600;">booking page</a>.</p>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Full Name</label>
+          {{ form.name }}
+          {% if form.name.errors %}<ul class="errorlist">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          {{ form.email }}
+          {% if form.email.errors %}<ul class="errorlist">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          {{ form.subject }}
+          {% if form.subject.errors %}<ul class="errorlist">{% for e in form.subject.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          {{ form.message }}
+          {% if form.message.errors %}<ul class="errorlist">{% for e in form.message.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        <button type="submit" class="contact-submit">📤 Send Message</button>
+      </form>
+    </div>
+
+    <div class="info-sidebar">
+      <div class="icard">
+        <h3>Contact Information</h3>
+        <div class="irow">
+          <div class="irow-icon">📍</div>
+          <div><div class="irow-label">Address</div><div class="irow-val">820 N. Michigan Ave<br>Chicago, IL 60611</div></div>
+        </div>
+        <div class="irow">
+          <div class="irow-icon">📞</div>
+          <div><div class="irow-label">Main Line</div><div class="irow-val">(312) 555-0188</div></div>
+        </div>
+        <div class="irow">
+          <div class="irow-icon">🚨</div>
+          <div><div class="irow-label">After-Hours Urgent</div><div class="irow-val">(312) 555-0199</div></div>
+        </div>
+        <div class="irow">
+          <div class="irow-icon">✉️</div>
+          <div><div class="irow-label">Email</div><div class="irow-val">hello@healthpoint.com</div></div>
+        </div>
+      </div>
+      <div class="icard">
+        <h3>Clinic Hours</h3>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;padding:0.4rem 0;border-bottom:1px solid var(--border);"><span style="font-weight:500;">Monday – Friday</span><span style="color:var(--teal);font-weight:600;">8 AM – 6 PM</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;padding:0.4rem 0;border-bottom:1px solid var(--border);"><span style="font-weight:500;">Saturday</span><span style="color:var(--teal);font-weight:600;">9 AM – 2 PM</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;padding:0.4rem 0;"><span style="font-weight:500;">Sunday</span><span style="color:var(--muted);">Closed</span></div>
+        </div>
+      </div>
+      <div class="icard">
+        <h3>Our Location</h3>
+        <div class="map-placeholder">🗺️</div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem;">Near Chicago Water Tower. Accessible via Red Line (Chicago Station). Parking available on-site.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

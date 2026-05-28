@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}HealthPoint Clinic{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:       #1A6EB5;
+      --blue-dark:  #0F4E85;
+      --blue-light: #EBF4FF;
+      --teal:       #0EA5A0;
+      --white:      #FFFFFF;
+      --off-white:  #F7FAFD;
+      --slate:      #1E293B;
+      --muted:      #64748B;
+      --border:     #E2EAF4;
+      --shadow:     0 2px 20px rgba(26,110,181,0.08);
+      --shadow-lg:  0 8px 40px rgba(26,110,181,0.14);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--off-white); color: var(--slate); line-height: 1.6; font-size: 16px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 70px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .nav-logo-icon { width: 38px; height: 38px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: white; font-weight: 700; }
+    .nav-brand-text { font-size: 1.1rem; font-weight: 700; color: var(--slate); }
+    .nav-brand-text span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 0.3rem; list-style: none; }
+    .nav-links a { padding: 0.5rem 0.9rem; border-radius: 8px; text-decoration: none; color: var(--muted); font-size: 0.88rem; font-weight: 500; transition: all 0.2s; }
+    .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+    .nav-links a.active { color: var(--blue); font-weight: 600; }
+    .btn-book-nav { background: var(--blue) !important; color: var(--white) !important; border-radius: 8px !important; }
+    .btn-book-nav:hover { background: var(--blue-dark) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; }
+    .hamburger span { width: 22px; height: 2px; background: var(--slate); border-radius: 2px; }
+
+    .btn { display: inline-block; padding: 0.8rem 1.8rem; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.22s; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,110,181,0.35); }
+    .btn-outline { background: transparent; color: var(--blue); border: 2px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: var(--white); transform: translateY(-2px); }
+    .btn-white { background: var(--white); color: var(--blue); font-weight: 700; }
+    .btn-white:hover { background: var(--blue-light); }
+    .btn-teal { background: var(--teal); color: var(--white); }
+    .btn-teal:hover { background: #0b8a85; transform: translateY(-2px); }
+
+    section { padding: 5rem 5%; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .badge { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--blue-light); color: var(--blue); padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; color: var(--slate); line-height: 1.2; margin-bottom: 1rem; }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 540px; line-height: 1.7; }
+    .section-header { margin-bottom: 3rem; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 0 auto; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    .form-control { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; background: var(--white); color: var(--slate); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+    .form-control:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,110,181,0.12); }
+    .form-group { margin-bottom: 1.3rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--slate); margin-bottom: 0.45rem; }
+    .errorlist { list-style: none; color: #c0392b; font-size: 0.8rem; margin-top: 0.3rem; }
+
+    .messages { position: fixed; top: 80px; right: 1.5rem; z-index: 999; }
+    .message { background: var(--white); border-left: 4px solid var(--teal); padding: 1rem 1.5rem; border-radius: 10px; box-shadow: var(--shadow-lg); font-size: 0.9rem; max-width: 360px; animation: slideIn 0.35s ease; }
+    @keyframes slideIn { from { opacity:0; transform: translateX(30px); } to { opacity:1; transform:translateX(0); } }
+
+    footer { background: var(--slate); color: rgba(255,255,255,0.65); padding: 4rem 5% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand { color: var(--white); font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; display: block; }
+    .footer-brand span { color: #60A5FA; }
+    footer p { font-size: 0.88rem; line-height: 1.8; }
+    footer h4 { color: var(--white); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.1rem; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 0.55rem; }
+    footer ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    footer ul li a:hover { color: #60A5FA; }
+    .emergency { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25); border-radius: 10px; padding: 1rem; margin-top: 1rem; font-size: 0.85rem; }
+    .emergency strong { color: #F87171; }
+    .acc-badge { background: rgba(255,255,255,0.08); border-radius: 6px; padding: 0.3rem 0.7rem; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; font-size: 0.78rem; }
+
+    @media (max-width: 900px) { .grid-3 { grid-template-columns: repeat(2,1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .nav-links { display: none; } .hamburger { display: flex; } .grid-3,.grid-2 { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom { flex-direction: column; gap: 0.5rem; } section { padding: 3.5rem 5%; } }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">
+    <div class="nav-logo-icon">+</div>
+    <span class="nav-brand-text">Health<span>Point</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Home</a></li>
+    <li><a href="/services/" {% if request.resolver_match.url_name == 'services' %}class="active"{% endif %}>Departments</a></li>
+    <li><a href="/contact/" {% if request.resolver_match.url_name == 'contact' %}class="active"{% endif %}>Contact</a></li>
+    <li><a href="/booking/" class="btn-book-nav {% if request.resolver_match.url_name == 'booking' %}active{% endif %}">Book Appointment</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+{% if messages %}
+<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-brand">Health<span>Point</span> Clinic</span>
+      <p>Providing compassionate, evidence-based healthcare since 2008. Accredited by The Joint Commission.</p>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+        <span class="acc-badge">JC Accredited</span>
+        <span class="acc-badge">ISO 9001</span>
+        <span class="acc-badge">HIPAA Compliant</span>
+      </div>
+      <div class="emergency"><strong>🚨 Emergency:</strong> Call 911 or go to your nearest ER.<br>After-hours urgent line: <strong>(312) 555-0199</strong></div>
+    </div>
+    <div>
+      <h4>Departments</h4>
+      <ul>
+        <li><a href="/services/">Cardiology</a></li>
+        <li><a href="/services/">Neurology</a></li>
+        <li><a href="/services/">Pediatrics</a></li>
+        <li><a href="/services/">Orthopedics</a></li>
+        <li><a href="/services/">Dermatology</a></li>
+        <li><a href="/services/">General Practice</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/booking/">Book Appointment</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+        <li><a href="#">Patient Portal</a></li>
+        <li><a href="#">Insurance Info</a></li>
+        <li><a href="#">Health Blog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 820 N. Michigan Ave, Chicago, IL 60611</a></li>
+        <li><a href="#">📞 (312) 555-0188</a></li>
+        <li><a href="#">✉️ hello@healthpoint.com</a></li>
+      </ul>
+      <p style="margin-top:1rem;font-size:0.82rem;">Mon–Fri: 8 AM – 6 PM<br>Saturday: 9 AM – 2 PM<br>Sunday: Closed</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 HealthPoint Clinic. All rights reserved.</span>
+    <span>Privacy Policy · HIPAA Notice · Accessibility</span>
+  </div>
+</footer>
+
+<div id="mobile-menu" style="display:none;position:fixed;top:70px;left:0;right:0;background:var(--white);padding:1.5rem 5%;border-bottom:1px solid var(--border);z-index:99;flex-direction:column;gap:1rem;">
+  <a href="/" style="text-decoration:none;color:var(--slate);font-weight:500;">Home</a>
+  <a href="/services/" style="text-decoration:none;color:var(--slate);font-weight:500;">Departments</a>
+  <a href="/contact/" style="text-decoration:none;color:var(--slate);font-weight:500;">Contact</a>
+  <a href="/booking/" class="btn btn-primary" style="text-align:center;">Book Appointment</a>
+</div>
+
+<script>
+function toggleMobileMenu(){const m=document.getElementById('mobile-menu');m.style.display=m.style.display==='flex'?'none':'flex';}
+setTimeout(()=>{document.querySelectorAll('.message').forEach(el=>{el.style.transition='opacity 0.5s';el.style.opacity='0';setTimeout(()=>el.remove(),500);});},4500);
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
